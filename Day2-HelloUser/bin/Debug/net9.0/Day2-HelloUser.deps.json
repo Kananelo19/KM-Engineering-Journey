@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "Day2-HelloUser/1.0.0": {
+        "runtime": {
+          "Day2-HelloUser.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Day2-HelloUser/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

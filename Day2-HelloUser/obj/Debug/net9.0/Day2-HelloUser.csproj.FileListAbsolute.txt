@@ -1,0 +1,15 @@
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/bin/Debug/net9.0/Day2-HelloUser
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/bin/Debug/net9.0/Day2-HelloUser.deps.json
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/bin/Debug/net9.0/Day2-HelloUser.runtimeconfig.json
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/bin/Debug/net9.0/Day2-HelloUser.dll
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/bin/Debug/net9.0/Day2-HelloUser.pdb
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/Day2-HelloUser.GeneratedMSBuildEditorConfig.editorconfig
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/Day2-HelloUser.AssemblyInfoInputs.cache
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/Day2-HelloUser.AssemblyInfo.cs
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/Day2-HelloUser.csproj.CoreCompileInputs.cache
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/Day2-HelloUser.sourcelink.json
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/Day2-HelloUser.dll
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/refint/Day2-HelloUser.dll
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/Day2-HelloUser.pdb
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/Day2-HelloUser.genruntimeconfig.cache
+/Users/kananelomotaung/Developer/KM-Engineering-Journey/Day2-HelloUser/obj/Debug/net9.0/ref/Day2-HelloUser.dll
