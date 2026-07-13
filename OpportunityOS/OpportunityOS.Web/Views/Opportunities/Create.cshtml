@@ -1,0 +1,46 @@
+@model OpportunityOS.Web.Models.Opportunity
+
+@*
+File: Create.cshtml
+
+Purpose:
+Displays the form used to create a new income opportunity.
+*@
+
+@{
+    ViewData["Title"] = "New Opportunity";
+}
+
+<h1>New Opportunity</h1>
+
+<p>Create and organize a new income-producing opportunity.</p>
+
+<hr />
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Category" class="form-label"></label>
+        <input asp-for="Category" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ExpectedIncome" class="form-label"></label>
+        <input asp-for="ExpectedIncome" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Opportunity
+    </button>
+
+</form>
