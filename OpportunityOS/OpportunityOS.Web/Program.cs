@@ -1,4 +1,12 @@
+using Microsoft.EntityFrameworkCore;
+using OpportunityOS.Web.Data; 
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Register the SQLite database with the application.
+builder.Services.AddDbContext<ApplicationDbContext>(options => 
+    options.UseSqlite(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
