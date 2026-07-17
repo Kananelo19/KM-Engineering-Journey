@@ -1,17 +1,92 @@
-﻿<div class="text-center mt-5">
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
 
-    <h1 class="display-3 fw-bold">
-        OpportunityOS
-    </h1>
+<!-- Dashboard Header -->
+<section class="py-5">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
 
-    <h3 class="mt-4">
-        Find Opportunities.
-        Build Businesses.
-        Make Money.
-    </h3>
+        <div>
+            <p class="text-uppercase fw-semibold text-success mb-2">
+                Business Control Center
+            </p>
 
-    <p class="mt-4">
-        Version 0.1
-    </p>
-    
-</div>
+            <h1 class="display-4 fw-bold mb-3">
+                Build opportunities into income.
+            </h1>
+
+            <p class="lead text-muted mb-0">
+                Track ideas, develop projects, and focus on the next action that can produce revenue.
+            </p>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Opportunities"
+               asp-action="Create"
+               class="btn btn-success btn-lg">
+                Add Opportunity
+            </a>
+
+            <a asp-controller="Opportunities"
+               asp-action="Index"
+               class="btn btn-outline-dark btn-lg">
+                View Opportunities
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Dashboard Summary -->
+<section class="row g-4 mb-5">
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+                <p class="text-muted mb-2">Saved Opportunities</p>
+                <h2 class="fw-bold mb-0">2</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+                <p class="text-muted mb-2">Potential Income</p>
+                <h2 class="fw-bold mb-0">$105,000</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+                <p class="text-muted mb-2">Active Projects</p>
+                <h2 class="fw-bold mb-0">0</h2>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- AI Preview -->
+<section class="card border-0 shadow-sm mb-5">
+    <div class="card-body p-4 p-lg-5">
+        <p class="text-uppercase fw-semibold text-success mb-2">
+            AI Opportunity Engine
+        </p>
+
+        <h2 class="fw-bold">
+            Turn an idea into an action plan.
+        </h2>
+
+        <p class="text-muted">
+            Future versions will evaluate opportunities, identify risks, suggest ways to earn income, and help launch products or services.
+        </p>
+
+        <button class="btn btn-dark" disabled>
+            AI Analysis Coming Soon
+        </button>
+    </div>
+</section>

@@ -1,0 +1,66 @@
+@model List<OpportunityOS.Web.Models.Opportunity>
+
+@{
+    ViewData["Title"] = "Opportunities";
+}
+
+<h1>Opportunities</h1>
+
+@if (Model.Count == 0)
+{
+    <p>No opportunities saved yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Expected Income</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var opportunity in Model)
+            {
+                <tr>
+                    <td>@opportunity.Title</td>
+                    <td>@opportunity.Category</td>
+                    <td>@opportunity.ExpectedIncome</td>
+                    <td>@opportunity.Description</td>
+
+                    <td>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@opportunity.Id"
+                           class="btn btn-sm btn-outline-primary">
+                            Edit
+                        </a>
+
+                        <form asp-action="Delete"
+                              asp-route-id="@opportunity.Id"
+                              method="post"
+                              class="d-inline">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Are you sure you want to permanently delete this opportunity?');">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
+}
