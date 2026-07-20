@@ -1,0 +1,190 @@
+@model OpportunityOS.Web.Models.Opportunity
+
+@{
+    ViewData["Title"] = "Opportunity Details";
+    var aiAnalysis = ViewBag.AIAnalysis as string;
+    var aiError = ViewBag.AIError as string;
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>@Model.Title</h1>
+
+            <p class="text-muted mb-0">
+                Created: @Model.CreatedDate.ToString("MMMM dd, yyyy")
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a asp-action="CommandCenter"
+               asp-route-id="@Model.Id"
+               class="btn btn-dark">
+                Business Command Center
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <strong>Business Overview</strong>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Category:</strong>
+                        @Model.Category
+                    </p>
+
+                    <p>
+                        <strong>Expected Income:</strong>
+                        @Model.ExpectedIncome.ToString("C")
+                    </p>
+
+                    <p>
+                        <strong>Startup Cost:</strong>
+                        @Model.StartupCost.ToString("C")
+                    </p>
+
+                    <p>
+                        <strong>Difficulty:</strong>
+                        @Model.Difficulty / 10
+                    </p>
+
+                    <p>
+                        <strong>Risk:</strong>
+                        @Model.RiskLevel
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        @Model.Status
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <strong>Description</strong>
+                </div>
+
+                <div class="card-body">
+                    @Model.Description
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <strong>Notes</strong>
+                </div>
+
+                <div class="card-body">
+
+                    @if (string.IsNullOrWhiteSpace(Model.Notes))
+                    {
+                        <span class="text-muted">
+                            No notes yet.
+                        </span>
+                    }
+                    else
+                    {
+                        @Model.Notes
+                    }
+
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(aiAnalysis))
+            {
+                <div class="card border-success shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <strong>OpportunityOS AI Analysis</strong>
+                    </div>
+
+                    <div class="card-body">
+                        <div style="white-space: pre-wrap;">@aiAnalysis</div>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-success shadow-sm">
+                <div class="card-header bg-success text-white">
+                    AI Business Analysis
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        Analyze profitability, weaknesses, risks,
+                        revenue strategies and the first steps required
+                        to execute this opportunity.
+                    </p>
+
+                    @if (!string.IsNullOrWhiteSpace(aiError))
+                    {
+                        <div class="alert alert-danger">
+                            @aiError
+                        </div>
+                    }
+
+                    <form asp-action="Analyze"
+                          asp-route-id="@Model.Id"
+                          method="post"
+                          id="analyzeForm">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-success w-100"
+                                id="analyzeButton">
+                            Analyze with AI
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        const analyzeForm = document.getElementById("analyzeForm");
+        const analyzeButton = document.getElementById("analyzeButton");
+
+        if (analyzeForm && analyzeButton) {
+            analyzeForm.addEventListener("submit", function () {
+                analyzeButton.disabled = true;
+                analyzeButton.innerText = "Analyzing...";
+            });
+        }
+    </script>
+}

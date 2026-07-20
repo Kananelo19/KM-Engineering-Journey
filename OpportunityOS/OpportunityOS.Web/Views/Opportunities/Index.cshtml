@@ -1,66 +1,89 @@
-@model List<OpportunityOS.Web.Models.Opportunity>
+@model IEnumerable<OpportunityOS.Web.Models.Opportunity>
 
 @{
     ViewData["Title"] = "Opportunities";
 }
 
-<h1>Opportunities</h1>
+<div class="container mt-4">
 
-@if (Model.Count == 0)
-{
-    <p>No opportunities saved yet.</p>
-}
-else
-{
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Expected Income</th>
-                <th>Description</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Opportunities</h1>
 
-        <tbody>
+        <a asp-action="Create" class="btn btn-success">
+            Add Opportunity
+        </a>
+    </div>
 
-            @foreach (var opportunity in Model)
-            {
-                <tr>
-                    <td>@opportunity.Title</td>
-                    <td>@opportunity.Category</td>
-                    <td>@opportunity.ExpectedIncome</td>
-                    <td>@opportunity.Description</td>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No opportunities have been added yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Expected Income</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-                    <td>
+                <tbody>
+                    @foreach (var opportunity in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@opportunity.Id"
+                                   class="fw-bold text-decoration-none">
+                                    @opportunity.Title
+                                </a>
+                            </td>
 
-                        <a asp-action="Edit"
-                           asp-route-id="@opportunity.Id"
-                           class="btn btn-sm btn-outline-primary">
-                            Edit
-                        </a>
+                            <td>@opportunity.Category</td>
 
-                        <form asp-action="Delete"
-                              asp-route-id="@opportunity.Id"
-                              method="post"
-                              class="d-inline">
+                            <td>@opportunity.ExpectedIncome.ToString("C")</td>
 
-                            @Html.AntiForgeryToken()
+                            <td>@opportunity.Description</td>
 
-                            <button type="submit"
-                                    class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Are you sure you want to permanently delete this opportunity?');">
-                                Delete
-                            </button>
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@opportunity.Id"
+                                   class="btn btn-sm btn-primary">
+                                    View
+                                </a>
 
-                        </form>
+                                <a asp-action="Edit"
+                                   asp-route-id="@opportunity.Id"
+                                   class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
 
-                    </td>
+                                <form asp-action="Delete"
+                                      asp-route-id="@opportunity.Id"
+                                      method="post"
+                                      class="d-inline">
 
-                </tr>
-            }
+                                    @Html.AntiForgeryToken()
 
-        </tbody>
-    </table>
-}
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure you want to permanently delete this opportunity?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>

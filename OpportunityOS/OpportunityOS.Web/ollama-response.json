@@ -1,0 +1,124 @@
+{
+  "opportunityScore": 80,
+  "profitPotential": 85,
+  "riskScore": 50,
+  "competitionScore": 65,
+  "confidenceScore": 75,
+  "estimatedStartupCost": 1500,
+  "estimatedMonthlyRevenue": 5000,
+  "estimatedMonthlyProfit": 2500,
+  "estimatedDaysToFirstRevenue": 30,
+  "revenueForecast": [
+    {
+      "month": "Month 1",
+      "revenue": 1000,
+      "profit": 300
+    },
+    {
+      "month": "Month 2",
+      "revenue": 2000,
+      "profit": 800
+    },
+    {
+      "month": "Month 3",
+      "revenue": 3000,
+      "profit": 1400
+    },
+    {
+      "month": "Month 4",
+      "revenue": 4000,
+      "profit": 1900
+    },
+    {
+      "month": "Month 5",
+      "revenue": 5000,
+      "profit": 2400
+    },
+    {
+      "month": "Month 6",
+      "revenue": 6000,
+      "profit": 3000
+    }
+  ],
+  "budgetAllocation": [
+    {
+      "category": "Equipment",
+      "amount": 750,
+      "percentage": 50
+    },
+    {
+      "category": "Marketing",
+      "amount": 375,
+      "percentage": 25
+    },
+    {
+      "category": "Operations",
+      "amount": 225,
+      "percentage": 15
+    },
+    {
+      "category": "Emergency Reserve",
+      "amount": 150,
+      "percentage": 10
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Customer demand",
+      "score": 60,
+      "level": "Medium",
+      "solution": "Test demand before making large purchases."
+    },
+    {
+      "risk": "Competition",
+      "score": 50,
+      "level": "Medium",
+      "solution": "Choose a specific customer niche and offer a clear advantage."
+    },
+    {
+      "risk": "Cash flow",
+      "score": 40,
+      "level": "Medium",
+      "solution": "Keep fixed costs low and collect deposits when possible."
+    }
+  ],
+  "recommendedActions": [
+    {
+      "priority": 1,
+      "action": "Test customer demand",
+      "reason": "Confirm that people will pay before spending heavily.",
+      "estimatedRevenueImpact": 1000,
+      "estimatedDays": 3
+    },
+    {
+      "priority": 2,
+      "action": "Create the first offer",
+      "reason": "A specific offer is easier to sell than a general business idea.",
+      "estimatedRevenueImpact": 1500,
+      "estimatedDays": 2
+    },
+    {
+      "priority": 3,
+      "action": "Contact potential customers",
+      "reason": "Direct outreach can generate the first sale quickly.",
+      "estimatedRevenueImpact": 2000,
+      "estimatedDays": 7
+    },
+    {
+      "priority": 4,
+      "action": "Build a simple sales page",
+      "reason": "A basic online presence helps establish trust.",
+      "estimatedRevenueImpact": 1200,
+      "estimatedDays": 3
+    },
+    {
+      "priority": 5,
+      "action": "Track revenue and expenses",
+      "reason": "Financial tracking shows whether the opportunity is profitable.",
+      "estimatedRevenueImpact": 500,
+      "estimatedDays": 1
+    }
+  ],
+  "bestApproach": "Explain the strongest and most realistic money-making approach for this specific opportunity.",
+  "finalRecommendation": "Pursue this opportunity, as it has a strong potential for revenue and can be managed with careful planning and execution."
+}

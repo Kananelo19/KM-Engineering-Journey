@@ -1,0 +1,969 @@
+@using System.Text.Json
+@using System.Linq
+@model OpportunityOS.Web.Models.OpportunityCommandCenterViewModel
+
+@{
+    ViewData["Title"] = "Business Command Center";
+
+    var opportunity = Model.Opportunity;
+    var analysis = Model.Analysis;
+
+    var forecastLabelsJson = analysis == null
+        ? "[]"
+        : JsonSerializer.Serialize(
+            analysis.RevenueForecast.Select(item => item.Month)
+        );
+
+    var revenueDataJson = analysis == null
+        ? "[]"
+        : JsonSerializer.Serialize(
+            analysis.RevenueForecast.Select(item => item.Revenue)
+        );
+
+    var profitDataJson = analysis == null
+        ? "[]"
+        : JsonSerializer.Serialize(
+            analysis.RevenueForecast.Select(item => item.Profit)
+        );
+
+    var budgetLabelsJson = analysis == null
+        ? "[]"
+        : JsonSerializer.Serialize(
+            analysis.BudgetAllocation.Select(item => item.Category)
+        );
+
+    var budgetDataJson = analysis == null
+        ? "[]"
+        : JsonSerializer.Serialize(
+            analysis.BudgetAllocation.Select(item => item.Amount)
+        );
+
+    var riskLabelsJson = analysis == null
+        ? "[]"
+        : JsonSerializer.Serialize(
+            analysis.Risks.Select(item => item.Risk)
+        );
+
+    var riskDataJson = analysis == null
+        ? "[]"
+        : JsonSerializer.Serialize(
+            analysis.Risks.Select(item => item.Score)
+        );
+
+    var bestAction = analysis?.RecommendedActions
+        .OrderBy(item => item.Priority)
+        .FirstOrDefault();
+
+    var currentStage = string.IsNullOrWhiteSpace(opportunity.Status)
+        ? "Idea"
+        : opportunity.Status;
+}
+
+<style>
+    body {
+        background: #f6f7f9;
+    }
+
+    .command-center {
+        max-width: 1450px;
+        margin: 0 auto;
+        padding: 30px 18px 60px;
+    }
+
+    .command-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+    .command-title {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        color: #111827;
+    }
+
+    .command-subtitle {
+        color: #6b7280;
+        margin-top: 7px;
+        margin-bottom: 0;
+    }
+
+    .command-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .premium-card {
+        background: #ffffff;
+        border: 1px solid #e7e9ee;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(17, 24, 39, 0.05);
+    }
+
+    .metric-card {
+        height: 100%;
+        padding: 22px;
+    }
+
+    .metric-label {
+        color: #6b7280;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .metric-value {
+        color: #111827;
+        font-size: 2rem;
+        font-weight: 750;
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+
+    .metric-note {
+        color: #9ca3af;
+        font-size: 0.8rem;
+        margin-top: 12px;
+    }
+
+    .progress-track {
+        height: 7px;
+        background: #eceef2;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 16px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: #111827;
+        border-radius: 999px;
+    }
+
+    .section-card {
+        padding: 24px;
+        height: 100%;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .section-title {
+        margin: 0;
+        color: #111827;
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    .section-caption {
+        margin: 4px 0 0;
+        color: #9ca3af;
+        font-size: 0.82rem;
+    }
+
+    .money-card {
+        color: #ffffff;
+        background: #111827;
+        border-radius: 20px;
+        padding: 28px;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .money-card::after {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        right: -70px;
+        top: -70px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.07);
+    }
+
+    .money-eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #9ca3af;
+        font-weight: 700;
+    }
+
+    .money-action-title {
+        margin: 16px 0 12px;
+        max-width: 650px;
+        font-size: 1.75rem;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+    }
+
+    .money-reason {
+        color: #cbd5e1;
+        max-width: 760px;
+        margin-bottom: 26px;
+    }
+
+    .money-stats {
+        display: flex;
+        gap: 32px;
+        flex-wrap: wrap;
+    }
+
+    .money-stat-label {
+        color: #9ca3af;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .money-stat-value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-top: 4px;
+    }
+
+    .action-item {
+        display: grid;
+        grid-template-columns: 48px 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px solid #eceef2;
+    }
+
+    .action-item:last-child {
+        border-bottom: 0;
+    }
+
+    .action-priority {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #f1f3f5;
+        color: #111827;
+        font-weight: 750;
+    }
+
+    .action-name {
+        color: #111827;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .action-reason {
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+
+    .action-impact {
+        text-align: right;
+    }
+
+    .impact-value {
+        color: #047857;
+        font-weight: 750;
+    }
+
+    .impact-time {
+        color: #9ca3af;
+        font-size: 0.78rem;
+        margin-top: 3px;
+    }
+
+    .risk-item {
+        padding: 16px;
+        border-radius: 14px;
+        background: #f8f9fb;
+        margin-bottom: 12px;
+    }
+
+    .risk-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 8px;
+    }
+
+    .risk-name {
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .risk-level {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: #eceef2;
+    }
+
+    .risk-solution {
+        color: #6b7280;
+        font-size: 0.84rem;
+        margin: 0;
+    }
+
+    .gps-track {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .gps-stage {
+        text-align: center;
+        padding: 14px 8px;
+        border-radius: 13px;
+        background: #f1f3f5;
+        color: #9ca3af;
+        font-size: 0.78rem;
+        font-weight: 650;
+    }
+
+    .gps-stage.active {
+        background: #111827;
+        color: #ffffff;
+    }
+
+    .approach-box {
+        padding: 20px;
+        border-radius: 15px;
+        background: #f8f9fb;
+        color: #374151;
+        line-height: 1.65;
+    }
+
+    .empty-state {
+        padding: 70px 30px;
+        text-align: center;
+    }
+
+    .empty-state-icon {
+        width: 70px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 22px;
+        border-radius: 20px;
+        background: #111827;
+        color: #ffffff;
+        font-size: 1.7rem;
+        font-weight: 800;
+    }
+
+    .empty-state h2 {
+        color: #111827;
+        font-weight: 750;
+        letter-spacing: -0.03em;
+    }
+
+    .empty-state p {
+        max-width: 620px;
+        margin: 14px auto 25px;
+        color: #6b7280;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 310px;
+    }
+
+    @@media (max-width: 768px) {
+        .command-header {
+            flex-direction: column;
+        }
+
+        .command-actions {
+            width: 100%;
+        }
+
+        .command-actions .btn {
+            flex: 1;
+        }
+
+        .action-item {
+            grid-template-columns: 42px 1fr;
+        }
+
+        .action-impact {
+            grid-column: 2;
+            text-align: left;
+        }
+
+        .gps-track {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+<div class="command-center">
+
+    <div class="command-header">
+        <div>
+            <h1 class="command-title">@opportunity.Title</h1>
+
+            <p class="command-subtitle">
+                Business Command Center · @opportunity.Category
+            </p>
+        </div>
+
+        <div class="command-actions">
+            <a asp-action="Details"
+               asp-route-id="@opportunity.Id"
+               class="btn btn-outline-dark">
+                Details
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@opportunity.Id"
+               class="btn btn-outline-dark">
+                Edit
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-dark">
+                All Opportunities
+            </a>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger premium-card border-danger mb-4">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    @if (!Model.HasAnalysis)
+    {
+        <div class="premium-card empty-state">
+
+            <div class="empty-state-icon">
+                OS
+            </div>
+
+            <h2>Build Your Business Command Center</h2>
+
+            <p>
+                OpportunityOS will convert this idea into structured financial
+                estimates, revenue projections, risks and the five actions most
+                likely to move it toward its first paying customer.
+            </p>
+
+            <form asp-action="AnalyzeCommandCenter"
+                  asp-route-id="@opportunity.Id"
+                  method="post"
+                  id="commandAnalysisForm">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="btn btn-dark btn-lg px-5"
+                        id="commandAnalysisButton">
+                    Generate Command Center
+                </button>
+
+            </form>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-3 mb-4">
+
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="premium-card metric-card">
+                    <div class="metric-label">Opportunity Score</div>
+
+                    <div class="metric-value">
+                        @analysis!.OpportunityScore
+                        <span class="fs-6 text-muted">/100</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             style="width: @analysis.OpportunityScore%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="premium-card metric-card">
+                    <div class="metric-label">Profit Potential</div>
+
+                    <div class="metric-value">
+                        @analysis.ProfitPotential%
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             style="width: @analysis.ProfitPotential%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="premium-card metric-card">
+                    <div class="metric-label">Risk Score</div>
+
+                    <div class="metric-value">
+                        @analysis.RiskScore
+                    </div>
+
+                    <div class="metric-note">
+                        Lower is safer
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="premium-card metric-card">
+                    <div class="metric-label">Startup Estimate</div>
+
+                    <div class="metric-value fs-3">
+                        @analysis.EstimatedStartupCost.ToString("C0")
+                    </div>
+
+                    <div class="metric-note">
+                        Estimated initial budget
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="premium-card metric-card">
+                    <div class="metric-label">Monthly Profit</div>
+
+                    <div class="metric-value fs-3">
+                        @analysis.EstimatedMonthlyProfit.ToString("C0")
+                    </div>
+
+                    <div class="metric-note">
+                        Estimated target
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="premium-card metric-card">
+                    <div class="metric-label">First Revenue</div>
+
+                    <div class="metric-value fs-3">
+                        @analysis.EstimatedDaysToFirstRevenue
+                    </div>
+
+                    <div class="metric-note">
+                        Estimated days
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @if (bestAction != null)
+        {
+            <div class="money-card mb-4">
+
+                <div class="money-eyebrow">
+                    Today's highest-value move
+                </div>
+
+                <div class="money-action-title">
+                    @bestAction.Action
+                </div>
+
+                <p class="money-reason">
+                    @bestAction.Reason
+                </p>
+
+                <div class="money-stats">
+
+                    <div>
+                        <div class="money-stat-label">
+                            Estimated revenue impact
+                        </div>
+
+                        <div class="money-stat-value">
+                            +@bestAction.EstimatedRevenueImpact.ToString("C0")
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="money-stat-label">
+                            Estimated completion
+                        </div>
+
+                        <div class="money-stat-value">
+                            @bestAction.EstimatedDays day(s)
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="money-stat-label">
+                            AI confidence
+                        </div>
+
+                        <div class="money-stat-value">
+                            @analysis.ConfidenceScore%
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-lg-8">
+                <div class="premium-card section-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">
+                                Six-Month Revenue Forecast
+                            </h2>
+
+                            <p class="section-caption">
+                                Estimated revenue and profit trajectory
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="revenueForecastChart"></canvas>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="premium-card section-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">
+                                Startup Budget
+                            </h2>
+
+                            <p class="section-caption">
+                                Suggested capital allocation
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="budgetAllocationChart"></canvas>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-lg-7">
+                <div class="premium-card section-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">
+                                Top Five Money Actions
+                            </h2>
+
+                            <p class="section-caption">
+                                Ordered by priority and likely revenue impact
+                            </p>
+                        </div>
+                    </div>
+
+                    @foreach (var action in analysis.RecommendedActions
+                        .OrderBy(item => item.Priority))
+                    {
+                        <div class="action-item">
+
+                            <div class="action-priority">
+                                @action.Priority
+                            </div>
+
+                            <div>
+                                <div class="action-name">
+                                    @action.Action
+                                </div>
+
+                                <div class="action-reason">
+                                    @action.Reason
+                                </div>
+                            </div>
+
+                            <div class="action-impact">
+                                <div class="impact-value">
+                                    +@action.EstimatedRevenueImpact.ToString("C0")
+                                </div>
+
+                                <div class="impact-time">
+                                    @action.EstimatedDays day(s)
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="premium-card section-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">
+                                Risk Intelligence
+                            </h2>
+
+                            <p class="section-caption">
+                                Main threats and how to control them
+                            </p>
+                        </div>
+                    </div>
+
+                    @foreach (var risk in analysis.Risks)
+                    {
+                        <div class="risk-item">
+
+                            <div class="risk-top">
+                                <span class="risk-name">
+                                    @risk.Risk
+                                </span>
+
+                                <span class="risk-level">
+                                    @risk.Level · @risk.Score
+                                </span>
+                            </div>
+
+                            <p class="risk-solution">
+                                @risk.Solution
+                            </p>
+
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-lg-7">
+                <div class="premium-card section-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">
+                                Best Money-Making Approach
+                            </h2>
+
+                            <p class="section-caption">
+                                The strongest practical route for this idea
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="approach-box">
+                        @analysis.BestApproach
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="premium-card section-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">
+                                Business GPS
+                            </h2>
+
+                            <p class="section-caption">
+                                Current stage: @currentStage
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gps-track">
+                        <div class="gps-stage active">Idea</div>
+                        <div class="gps-stage">Validation</div>
+                        <div class="gps-stage">Planning</div>
+                        <div class="gps-stage">Launch</div>
+                        <div class="gps-stage">Revenue</div>
+                        <div class="gps-stage">Scale</div>
+                    </div>
+
+                    <div class="approach-box mt-4">
+                        <strong>Recommendation</strong>
+
+                        <div class="mt-2">
+                            @analysis.FinalRecommendation
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <form asp-action="AnalyzeCommandCenter"
+                  asp-route-id="@opportunity.Id"
+                  method="post"
+                  id="commandAnalysisForm">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="btn btn-outline-dark px-4"
+                        id="commandAnalysisButton">
+                    Refresh Analysis
+                </button>
+
+            </form>
+
+            <p class="text-muted small mt-2">
+                Financial values are AI-generated estimates, not guaranteed results.
+            </p>
+
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+
+    <script>
+        const analysisForm =
+            document.getElementById("commandAnalysisForm");
+
+        const analysisButton =
+            document.getElementById("commandAnalysisButton");
+
+        if (analysisForm && analysisButton) {
+            analysisForm.addEventListener("submit", function () {
+                analysisButton.disabled = true;
+                analysisButton.innerText = "Building Command Center...";
+            });
+        }
+    </script>
+
+    @if (Model.HasAnalysis)
+    {
+        <script>
+            const forecastLabels = @Html.Raw(forecastLabelsJson);
+            const revenueData = @Html.Raw(revenueDataJson);
+            const profitData = @Html.Raw(profitDataJson);
+
+            const budgetLabels = @Html.Raw(budgetLabelsJson);
+            const budgetData = @Html.Raw(budgetDataJson);
+
+            const revenueCanvas =
+                document.getElementById("revenueForecastChart");
+
+            if (revenueCanvas) {
+                new Chart(revenueCanvas, {
+                    type: "line",
+                    data: {
+                        labels: forecastLabels,
+                        datasets: [
+                            {
+                                label: "Revenue",
+                                data: revenueData,
+                                borderWidth: 3,
+                                tension: 0.35,
+                                fill: false
+                            },
+                            {
+                                label: "Profit",
+                                data: profitData,
+                                borderWidth: 3,
+                                tension: 0.35,
+                                fill: false
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: "index",
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: {
+                                position: "bottom"
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function (value) {
+                                        return "$" +
+                                            Number(value).toLocaleString();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const budgetCanvas =
+                document.getElementById("budgetAllocationChart");
+
+            if (budgetCanvas) {
+                new Chart(budgetCanvas, {
+                    type: "doughnut",
+                    data: {
+                        labels: budgetLabels,
+                        datasets: [
+                            {
+                                data: budgetData,
+                                borderWidth: 3
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: "68%",
+                        plugins: {
+                            legend: {
+                                position: "bottom"
+                            }
+                        }
+                    }
+                });
+            }
+        </script>
+    }
+}

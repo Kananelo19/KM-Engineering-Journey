@@ -1,58 +1,115 @@
 @model OpportunityOS.Web.Models.Opportunity
 
-@*
-    File: Edit.cshtml
-
-    Purpose:
-    Displays a form that allows the user to edit an existing opportunity.
-*@
-
 @{
     ViewData["Title"] = "Edit Opportunity";
 }
 
-<h1>Edit Opportunity</h1>
+<div class="container mt-4">
 
-<hr />
+    <h1 class="mb-3">Edit Opportunity</h1>
 
-<form asp-action="Edit" method="post">
+    <p class="text-muted">
+        Update the business details and progress of this opportunity.
+    </p>
 
-    <!-- Hidden ID so ASP.NET knows which record to update -->
-    <input asp-for="Id" type="hidden" />
+    <hr />
 
-    <!-- Opportunity Title -->
-    <div class="mb-3">
-        <label asp-for="Title" class="form-label"></label>
-        <input asp-for="Title" class="form-control" />
-    </div>
+    <form asp-action="Edit" method="post">
 
-    <!-- Category -->
-    <div class="mb-3">
-        <label asp-for="Category" class="form-label"></label>
-        <input asp-for="Category" class="form-control" />
-    </div>
+        <input asp-for="Id" type="hidden" />
+        <input asp-for="CreatedDate" type="hidden" />
 
-    <!-- Expected Income -->
-    <div class="mb-3">
-        <label asp-for="ExpectedIncome" class="form-label"></label>
-        <input asp-for="ExpectedIncome" class="form-control" />
-    </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-    <!-- Description -->
-    <div class="mb-3">
-        <label asp-for="Description" class="form-label"></label>
-        <textarea asp-for="Description"
-                  class="form-control"
-                  rows="5"></textarea>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
 
-    <!-- Save Button -->
-    <button type="submit" class="btn btn-success">
-        Save Changes
-    </button>
+        <div class="mb-3">
+            <label asp-for="Category" class="form-label"></label>
+            <input asp-for="Category"
+                   class="form-control"
+                   placeholder="SaaS, AI, E-commerce, Service..." />
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
 
-    <a asp-action="Index" class="btn btn-secondary">
-        Cancel
-    </a>
+        <div class="mb-3">
+            <label asp-for="ExpectedIncome" class="form-label"></label>
+            <input asp-for="ExpectedIncome" class="form-control" />
+            <span asp-validation-for="ExpectedIncome" class="text-danger"></span>
+        </div>
 
-</form>
+        <div class="mb-3">
+            <label asp-for="StartupCost" class="form-label"></label>
+            <input asp-for="StartupCost" class="form-control" />
+            <span asp-validation-for="StartupCost" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Difficulty" class="form-label"></label>
+            <input asp-for="Difficulty"
+                   type="number"
+                   min="1"
+                   max="10"
+                   class="form-control" />
+            <span asp-validation-for="Difficulty" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="RiskLevel" class="form-label"></label>
+            <select asp-for="RiskLevel" class="form-select">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Status" class="form-label"></label>
+            <select asp-for="Status" class="form-select">
+                <option value="Idea">Idea</option>
+                <option value="Researching">Researching</option>
+                <option value="Planning">Planning</option>
+                <option value="Building">Building</option>
+                <option value="Testing">Testing</option>
+                <option value="Launched">Launched</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes"
+                      class="form-control"
+                      rows="5"
+                      placeholder="Research, competitors, ideas, next steps..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save Changes
+        </button>
+
+        <a asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
